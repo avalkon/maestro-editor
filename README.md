@@ -10,6 +10,8 @@
 
 This fork written and maintained by Sinduriel of The Feral Housewives (Sting)
 
+If you would prefer a more fully featured program, [Composer](https://github.com/avalkon/composer/releases/tag/v0.15.0) provides a fully featured midi/abc editor workspace!
+
 For End Users:
 
 See [latest releases](https://github.com/avalkon/maestro-editor/releases)  for downloads.
