@@ -1,0 +1,7 @@
+Manifest-Version: 1.0
+Implementation-Title: Composer
+Implementation-Version: 0.15.0
+Main-Class: com.digero.maestro.noteedit.StudioFrame
+Class-Path: lib/Maestro-engine.jar
+Add-Exports: java.desktop/com.sun.media.sound
+
