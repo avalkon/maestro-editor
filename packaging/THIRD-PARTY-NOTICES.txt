@@ -1,0 +1,23 @@
+Composer — third-party notices
+
+New Composer code and documentation are licensed under MIT; see LICENSE
+(LICENSE-Composer.txt in native packages). Retain all upstream notices.
+This license does not grant rights to third-party recordings or other assets.
+
+The retained Maestro/ABC Player engine was originally created by Ben Howell
+(Digero of Landroval), with further development by Aifel of Meriadoc and
+Elamond of Peregrin and contributions from Asgloin of Meriadoc and Karloman.
+Its MIT license is supplied as LICENSE-Maestro.txt. The engine binary is
+retained unchanged, including any notices embedded in that JAR.
+
+The Java runtime is distributed with its own legal notices in the runtime's
+legal directory. Composer uses the Java Sound and desktop APIs and the
+FlatLaf look and feel included in the retained engine; FlatLaf is distributed
+under the Apache License 2.0 (included in licenses/Apache-2.0.txt).
+Refer to the retained engine source and its Maven dependency list when
+reviewing third-party redistribution obligations before publishing a release.
+
+The optional LOTRO instrument bank uses original recordings credited to
+Standing Stone Games. The bank is not necessary to build or use Composer
+with General MIDI. Include it only if you are entitled to distribute it.
+A Git LFS pointer is not an instrument bank.

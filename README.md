@@ -1,122 +1,67 @@
-<p align="center">
-<img src="https://img.shields.io/github/downloads/avalkon/maestro-editor/total?label=Downloads" alt="Downloads" />
- <img src="https://img.shields.io/badge/Windows-supported-0078D6?logo=windows&logoColor=white" alt="Windows" />
-  <img src="https://img.shields.io/badge/Linux-supported-FCC624?logo=linux&logoColor=white" alt="Linux" />
-  <img src="https://img.shields.io/badge/macOS-supported-000000?logo=apple&logoColor=white" alt="macOS" />
-</p>
+# Composer — music composition for LOTRO
 
+Composer is a standalone desktop music composition and sequencing application
+for The Lord of the Rings Online, developed by Sinduriel of Sting. Write and
+arrange multi-track songs with a piano roll, audition your arrangements,
+and export compatible ABC parts for in-game performance.
 
-# Maestro-Editor 4.7.7-B4 (Beta 4)
+![Composer arrangement and piano roll](studio-preview.png)
 
-This fork written and maintained by Sinduriel of The Feral Housewives (Sting)
+## Get Composer
 
-If you would prefer a more fully featured program, [Composer](https://github.com/avalkon/composer/releases/tag/v0.15.0) provides a fully featured midi/abc editor workspace!
+When a release is available, see [Releases](https://github.com/avalkon/composer/releases)
+for the packages, checksums and release notes matching your operating system.
 
-For End Users:
+| Platform | Download |
+| --- | --- |
+| Debian/Ubuntu Linux (x64) | DEB installer or portable tar.gz |
+| Windows 11 (x64) | MSI installer or portable ZIP |
+| macOS | Not yet officially supported; desktop qualification is pending |
 
-See [latest releases](https://github.com/avalkon/maestro-editor/releases)  for downloads.
+Native packages include a Java runtime. You do not need to install Java,
+Maven or Git. Download only from the official release page. Verify the published
+checksum, and do not override OS security warnings.
 
-Fixed in beta 4:
+## Features
 
-- Fixed composed ABC export not marking natural notes after accidentals in the same bar (This issue exposed itself composing in Gm, an A^(Bb) would turn subsequent A's(A) in the same bar into A^'s(Bb), now any natural after an accidental uses = preceding it, same as normal Maestro exports.)
-- Fixed that Maestro would silently change note timing on export if notes were too short or had too fast an attack.
-- Oversize chords now warn when exporting a composed ABC with the location of chords over 6 notes.
-- Timing issues now warn instead of silently modifying the musical sound if there's an unplayable section/note.
-- Composition export format now matches normal Maestro export formatting, except that musical bar notation is retained to ensure correct musicality.
-- Fixed authored exports being in their actual key instead of c-maj, which made lotro play strange stuff instead.
+- Arrange clips and edit notes, velocities, automation and tempo.
+- Import MIDI, ABC and legacy Maestro/Studio projects; save compositions as
+  `.cmpsr` files without modifying the original import.
+- Audition with General MIDI or the optional LOTRO SoundFont. Export ABC,
+  MIDI and WAV; review instrument/part warnings before performing in game.
+- Connect MIDI keyboards and control surfaces, learn controls, save per-device
+  mappings, manage banks and restore a saved surface when its device ID changes.
+- Recover unsaved work, maintain rotating backups and customize the workspace.
 
+## First run
 
-Beta 2.1 fixes a whole host of things you may or may not have even noticed. 
+1. Install or extract the portable application and launch Composer.
+2. Use **Transport > Set up LOTRO SoundFont** to install the verified V2 bank
+   when available. General MIDI preview works without the SoundFont.
+3. Choose **Project > Open example composition** to explore an original example.
+4. Read the [user manual (PDF)](studio-resources/docs/Composer-User-Manual.pdf)
+   or the [web-readable manual](docs/Composer-User-Manual.md).
 
-Fixed:
+The SoundFont is a separate 248.7 MB download and is installed in your user
+directory, not the application folder. Existing compatible banks are retained.
 
-- Fixed missing notes in whole-song moves.
-- Fixed authored track colorations.
-- Fixed stats being broken for new compositions.
-- Fixed tune editor pitch & volume on authored parts.
-- One piano roll edit to a track now copies the entire track to an authored track and
-  deselects the imported track, but both can still be selected at the same time. I didn't
-  see any other way to fix some of the super-broken things I created when chasing another issue.
-- Fixed an issue where, with certain files, during playback, if you seeked into a tempo change
-  section with a soloed, authored-copy track, playback could make the entire rest of the song play
-  at the tempo from the playhead's seeked-to position.
-- Tune editor tempo and accelerando now work with authored tracks properly.
+## Documentation and support
 
-Beta 2 combines Maestro 4.7.6-derived source with an integrated piano-roll and introduces 
-**File → New ABC Composition**, with project-owned notes,LotRO instrument parts, and 
-preview-visible authored parts. Import-based export still omits empty tracks, as in upstream Maestro.
+- [Installation and qualification guide](packaging/DESKTOP-TEST-GUIDE.md)
+- [Building native packages](packaging/BUILD-PACKAGES.md)
+- [Report a problem](https://github.com/avalkon/composer/issues): include the
+  Composer version, operating system, selected sound mode and reproducible steps.
+  Avoid sharing personal music projects or private logs.
 
-If you encounter any issues you can't figure out, please feel free to submit an 
-issue or contact me in-game, or find me through the official LotRO or Sting discords.
+## License and credits
 
+Composer-specific code and documentation are available under the [MIT license](LICENSE).
+Existing upstream and dependency licenses remain in effect. The MIT license
+does not grant rights to third-party instrument recordings.
 
-## Independent imported and authored lanes (test build)
-
-On first piano-roll edit, a full authored copy is selected and the original
-imported part is initially unchecked. Both checkboxes can subsequently be
-controlled independently. With both checked, their notes play together, and
-note counts/polyphony include both. Imported source settings remain intact.
-This state persists in MSX via `<importedSource>` elements.
-
-Note: LOTRO ABC is monophonic for a given pitch within one part. A simultaneous
-same-pitch attack from both lanes cannot be exported as two independent voices;
-route the authored copy to another Song Part for completely independent voices.
-
-## Authored playback highlighting (test build)
-
-Authored preview rows now highlight notes whenever any routed destination's
-preview track is audible, even when the currently displayed Song Part does not
-contain the authored source. The effective MIDI track mute/solo state controls
-highlighting. Selecting another Song Part no longer extinguishes notes that
-are still playing in a different destination.
-
-## Known beta caveats
-
-- Strict LOTRO exported ABC should be validated in ABC Player; keep backups.
-
-
-See the User Manual for feature overviews, workflows, shortcuts, and limitations.
-
-## Upstream project history
-
-<!-- Project -->
-
-<p align="center">
-  <a href="https://discord.gg/f7hGqmY9xF"><img src="https://img.shields.io/discord/1496644400590094540?logo=discord&logoColor=white&label=Discord&color=5865F2" alt="Discord" /></a>
-  <a href="https://maestro.miraheze.org"><img src="https://img.shields.io/badge/Wiki-maestro.miraheze.org-yellow?logo=googlechrome&logoColor=white" alt="Wiki" /></a>
-  <a href="https://github.com/NikolaiVChr/maestro/releases"><img src="https://img.shields.io/github/v/release/NikolaiVChr/maestro?label=Latest%20Release" alt="Latest release" /></a>
-  <a href="https://github.com/NikolaiVChr/maestro/releases"><img src="https://img.shields.io/github/downloads/NikolaiVChr/maestro/total?label=Downloads" alt="Downloads" /></a>
-</p>
-
-<!-- Development -->
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Windows-supported-0078D6?logo=windows&logoColor=white" alt="Windows" />
-  <img src="https://img.shields.io/badge/Linux-supported-FCC624?logo=linux&logoColor=white" alt="Linux" />
-  <img src="https://img.shields.io/badge/macOS-supported-000000?logo=apple&logoColor=white" alt="macOS" />
-</p>
-
-
-# Maestro and Abc Player
-
-**Maestro**, **Abc Player** and **Abc Tools** are music apps for [The Lord of the Rings Online](https://www.lotro.com/).
-
-See the [latest releases](https://github.com/NikolaiVChr/maestro/releases) for downloads.
-
-Project documentation is available on the **[Maestro Wiki](https://maestro.miraheze.org/)**.
-
-For questions, discussion, development feedback or contact with other users, join the **[Maestro Discord](https://discord.gg/f7hGqmY9xF)**.
-
-## Developers
-
-Maestro and Abc Player were originally created by **Digero of Landroval**.
-
-They are currently maintained and further developed by **Aifel of Meriadoc** and **Elamond of Peregrin**.
-
-**Asgloin of Meriadoc** and **Karloman** have also contributed to the codebase.
-
-## Data Sources
-
-Lotro instrument names and samples are from Lord of the Rings Online.  
-
-XG, GS and GM2 instrument and drum kit names, excluding individual drum hit names, are largely based on data from **[Jazz-soft](https://github.com/jazz-soft/JZZ-midi-GM)**.
+Composer uses the retained Maestro/ABC Player engine, originally created by
+Ben Howell (Digero of Landroval), with further development by Aifel of Meriadoc,
+Elamond of Peregrin and other contributors. See [the upstream MIT notice](LICENSE-Maestro.txt)
+and [third-party notices](packaging/THIRD-PARTY-NOTICES.txt). The optional LOTRO
+instrument recordings are credited to Standing Stone Games. Composer is an
+independent community project, not an official LOTRO product.

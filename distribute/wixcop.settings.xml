@@ -1,8 +1,0 @@
-<Settings>
-    <IgnoreErrors>
-        <Test Id="WhitespacePrecedingNodeWrong"/>
-        <Test Id="WhitespacePrecedingEndElementWrong"/>
-        <Test Id="NotEmptyElement"/>
-        <Test Id="DefaultOptionalAttribute"/>
-    </IgnoreErrors>
-</Settings>
