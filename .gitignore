@@ -1,28 +1,17 @@
-target/
-pom.xml.tag
-pom.xml.releaseBackup
-pom.xml.versionsBackup
-pom.xml.next
-release.properties
-dependency-reduced-pom.xml
-buildNumber.properties
-.mvn/timing.properties
-# https://maven.apache.org/tools/wrapper/#Usage_with_or_without_Binary_JAR
-.mvn/wrapper/maven-wrapper.jar
+/bin/
+/audio/LotroInstruments/LotroInstruments.txt
+**/desktop.ini
+**/Thumbs.db
+/target/
+/classes_patch/
+/LotroInstruments.sf2
+/distribute/jdk.wxs
+/distribute/app.wxs
+/distribute/runtime.wxs
+# .idea folder has its own .gitignore file
 
-# Eclipse m2e generated files
-# Eclipse Core
+# IDE-specific project files
 .project
-# JDT-specific (Eclipse Java Development Tools)
+.settings/
+.vscode/
 .classpath
-
-# Composer developer/package outputs
-/build/
-/test-build/
-/tmp/
-/Composer.jar
-/tools/__pycache__/
-/soundfonts/*.sf2
-
-# Private CI qualification artifacts
-/qualification-artifacts/
